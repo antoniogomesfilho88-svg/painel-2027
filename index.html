@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Festa Ano Novo 2027 (3m x 1,80m) — Oferta Shopee</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: linear-gradient(180deg, #111827 0%, #1f2937 100%); color: #1f2937; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+    .card { background: #ffffff; max-width: 430px; width: 100%; border-radius: 18px; padding: 26px 22px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.35); border-top: 5px solid #d97706; }
+    .badge { display: inline-block; background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 99px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    h1 { font-size: 22px; line-height: 1.25; margin-bottom: 8px; color: #111827; }
+    p.sub { font-size: 14px; color: #4b5563; margin-bottom: 16px; line-height: 1.45; }
+    .rating { font-size: 13px; font-weight: 700; color: #059669; background: #ecfdf5; padding: 6px 12px; border-radius: 8px; display: inline-block; margin-bottom: 16px; }
+    .price-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 14px; margin-bottom: 18px; }
+    .price-label { font-size: 12px; color: #78350f; text-transform: uppercase; font-weight: 600; }
+    .price { font-size: 34px; font-weight: 900; color: #d97706; margin: 2px 0; }
+    .price-sub { font-size: 12px; color: #92400e; }
+    ul.benefits { text-align: left; list-style: none; margin-bottom: 20px; font-size: 14px; color: #374151; }
+    ul.benefits li { margin-bottom: 9px; padding-left: 24px; position: relative; line-height: 1.35; }
+    ul.benefits li::before { content: "✔"; color: #d97706; font-weight: bold; position: absolute; left: 0; }
+    a.btn { display: block; width: 100%; background: #ee4d2d; color: #ffffff; text-decoration: none; font-size: 18px; font-weight: 800; padding: 16px; border-radius: 12px; box-shadow: 0 6px 18px rgba(238, 77, 45, 0.35); transition: transform 0.15s, background 0.2s; }
+    a.btn:hover { background: #d73211; transform: translateY(-1px); }
+    .urgency { font-size: 12px; color: #b91c1c; font-weight: 700; margin-top: 12px; }
+    .note { font-size: 11px; color: #9ca3af; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">✨ Réveillon 2027 • Envio Rápido</span>
+    <h1>Painel Festa Ano Novo 2027 (3,00m x 1,80m)</h1>
+    <p class="sub">Fundo fotográfico gigante para deixar a decoração da sua virada pronta e render fotos incríveis em casa ou no evento.</p>
+
+    <div class="rating">⭐ 4,9 de avaliação • +260 vendidos na Shopee</div>
+
+    <div class="price-box">
+      <div class="price-label">Oferta Especial na Shopee</div>
+      <div class="price">R$ 78,36</div>
+      <div class="price-sub">Comissão oficial garantida direto no app/site Shopee</div>
+    </div>
+
+    <ul class="benefits">
+      <li><strong>Tamanho gigante (3m x 1,80m):</strong> cobre parede inteira e fundo de mesa</li>
+      <li><strong>Impressão em alta definição:</strong> acabamento fosco que não reflete flash</li>
+      <li><strong>Fácil de instalar:</strong> leve, dobrável e pronto para fixar</li>
+      <li><strong>Compra 100% protegida</strong> direto pela loja na Shopee</li>
+    </ul>
+
+    <a id="cta-shopee" href="https://s.shopee.com.br/1BOs35ojd0" class="btn">GARANTIR MEU PAINEL NA SHOPEE →</a>
+    <div class="urgency">⏳ Últimos dias para pedir antes da virada!</div>
+    <p class="note">Você será redirecionado com segurança para a página oficial do anúncio na Shopee.</p>
+  </div>
+
+  <script>
+    // Contador de eventos em tempo real (substitua pela URL do seu Firebase Realtime Database se quiser salvar online)
+    const FIREBASE_DB_URL = ""; // Ex: "https://seu-projeto-default-rtdb.firebaseio.com"
+
+    function registrarEvento(tipo) {
+      if (!FIREBASE_DB_URL) return;
+      const hoje = new Date().toISOString().slice(0, 10);
+      fetch(`${FIREBASE_DB_URL}/funil_painel_2027/${hoje}/${tipo}.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ts: Date.now(), ua: navigator.userAgent.slice(0, 60) }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    // Registra visualização da página ponte
+    registrarEvento("views");
+
+    // Registra clique real no botão da Shopee antes de redirecionar
+    document.getElementById("cta-shopee").addEventListener("click", function(e) {
+      const btn = this;
+      btn.textContent = "Abrindo oferta na Shopee...";
+      registrarEvento("clicks");
+    });
+  </script>
+</body>
+</html>
